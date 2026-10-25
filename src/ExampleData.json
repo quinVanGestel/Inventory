@@ -49,13 +49,53 @@
                 "purchaseDate": "2026-10-20",
                 "expirationDate": "2026-11-01"
             },
-                        {
+            {
                 "id": 3,
                 "ahId": 897654,
                 "name": "ah paprika chips",
                 "description": "",
                 "purchaseDate": "2026-08-18",
                 "expirationDate": "2026-09-30"
+            },
+            {
+                "id": 4,
+                "ahId": 4567,
+                "name": "brood sesam volkoren",
+                "description": "",
+                "purchaseDate": "2026-10-21",
+                "expirationDate": "2026-10-28"
+            },
+            {
+                "id": 5,
+                "ahId": 97531,
+                "name": "bio trostomaten",
+                "description": "",
+                "purchaseDate": "2026-10-23",
+                "expirationDate": "2026-10-30"
+            },
+            {
+                "id": 6,
+                "ahId": 11223,
+                "name": "terra pindakaas stukjes",
+                "description": "",
+                "purchaseDate": "2026-10-17",
+                "expirationDate": "2027-06-30"
+            },
+            {
+                "id": 7,
+                "ahId": 67890,
+                "name": "komkommer",
+                "description": "",
+                "purchaseDate": "2026-10-23",
+                "expirationDate": "2026-10-30"
+            },
+            {
+                "id": 8,
+                "ahId": 24680,
+                "name": "tomaten passata ongekruid",
+                "description": "",
+                "purchaseDate": "2026-10-18",
+                "expirationDate": "2027-04-30"
             }
         ]
     }

@@ -14,25 +14,65 @@ function exampleDataExample(): string {
     return "something went wrong with exampleDataExample";
 }
 
-function returnRow(rowIndex: number): string {
-    return exampleData.inventory.itemsInStockIndividual[rowIndex].name;
+type ItemsInStockIndividual = {
+    id: number;
+    ahId: number;
+    name: string;
+    description: string;
+    purchaseDate: string;
+    expirationDate: string;
 }
 
+function returnRow(item: ItemsInStockIndividual): React.JSX.Element {
+    return <tr>
+        <td className='id'>
+            {item.id}
+        </td>
+        <td className='ahId'>
+            {item.ahId}
+        </td>
+        <td className='name'>
+            {item.name}
+        </td>
+        <td className='purchaseDate'>
+            {item.purchaseDate}
+        </td>
+        <td className='expirationDate'>
+            {item.expirationDate}
+        </td>
+    </tr>;
+}
+
+function columnHeaders(): React.JSX.Element {
+    return <tr >
+        <th scope='col' className='id'>
+            ID
+        </th>
+        <th scope='col' className='ahId'>
+            AH ID
+        </th>
+        <th scope='col' className='name'>
+            NAME
+        </th>
+        <th scope='col' className='purchaseDate'>
+            PURCHASE DATE
+        </th>
+        <th scope='col' className='expirationDate'>
+            EXPIRATION DATE
+        </th>
+    </tr>
+}
 
 export default function DatabaseVisualisation(): React.JSX.Element {
-    return (
+    const items: ItemsInStockIndividual[] = exampleData.inventory.itemsInStockIndividual;
 
-        <section id="database-visualisation">
-            <div className='columns'>
-                <div className='column'>
-                    <div className='row'>hey :3</div>
-                    <div className='row'>hey.!..</div>
-                    <div className='row'>{hi()}</div>
-                </div>
-                <div className='column'>
-                    <div className='row'>{exampleDataExample()}</div>
-                </div>
-            </div>
+
+    return (
+        <section >
+            <table>
+                <thead>{columnHeaders()}</thead>
+                <tbody>{items.map((item) => returnRow(item))}</tbody>
+            </table>
 
         </section>
     )
