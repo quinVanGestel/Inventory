@@ -18,3 +18,7 @@
     width: 50px;
     background-color: rgba(0, 0, 255, var(--debug-color-transparency));
 }
+
+.columns {
+    display: flex;
+}
