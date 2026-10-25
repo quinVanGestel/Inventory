@@ -1,0 +1,62 @@
+{
+    "examples": {
+        "knownProducts": {
+            "id": "Int",
+            "ahId": "Int",
+            "name": "String",
+            "description": "String",
+            "shelfLifeDays": "Int"
+        },
+        "itemsInStockIndividual": [
+            {
+                "id": 0,
+                "ahId": 0,
+                "name": "String",
+                "description": "",
+                "purchaseDate": "DateString",
+                "expirationDate": "DateString"
+            }
+        ],
+        "itemsInStockConglomerate": [
+            {
+                "id": "Int",
+                "ahId   ": "Int",
+                "name  ": "String",
+                "description": "String",
+                "amount ": "Int",
+                "expirationDateLowest": "DateString",
+                "expirationDateHighest": "DateString",
+                "purchaseDateLowest": "DateString",
+                "purchaseDateHighest": "DateString"
+            }
+        ]
+    },
+    "inventory": {
+        "itemsInStockIndividual": [
+            {
+                "id": 1,
+                "ahId": 234,
+                "name": "havermelk",
+                "description": "",
+                "purchaseDate": "2026-03-23",
+                "expirationDate": "2026-12-30"
+            },
+            {
+                "id": 2,
+                "ahId": 3245,
+                "name": "bio bananen",
+                "description": "",
+                "purchaseDate": "2026-10-20",
+                "expirationDate": "2026-11-01"
+            },
+                        {
+                "id": 3,
+                "ahId": 897654,
+                "name": "ah paprika chips",
+                "description": "",
+                "purchaseDate": "2026-08-18",
+                "expirationDate": "2026-09-30"
+            }
+        ]
+    }
+}
