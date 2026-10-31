@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import './DatabaseVisualisation.css'
 import exampleData from './ExampleData.json'
 
@@ -63,5 +62,4 @@ export default function DatabaseVisualisation(): React.JSX.Element {
             </table>
         </section>
     )
-
 }
