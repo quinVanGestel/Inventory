@@ -2,17 +2,6 @@ import { useState } from 'react'
 import './DatabaseVisualisation.css'
 import exampleData from './ExampleData.json'
 
-function hi(): string {
-    return "hi";
-}
-
-function exampleDataExample(): string {
-
-    let thingToReturn: string = exampleData.inventory.itemsInStockIndividual[0].name;
-    if (thingToReturn.length != 0)
-        return thingToReturn;
-    return "something went wrong with exampleDataExample";
-}
 
 type ItemsInStockIndividual = {
     id: number;
@@ -66,14 +55,13 @@ function columnHeaders(): React.JSX.Element {
 export default function DatabaseVisualisation(): React.JSX.Element {
     const items: ItemsInStockIndividual[] = exampleData.inventory.itemsInStockIndividual;
 
-
     return (
         <section >
             <table>
                 <thead>{columnHeaders()}</thead>
                 <tbody>{items.map((item) => returnRow(item))}</tbody>
             </table>
-
         </section>
     )
+
 }
