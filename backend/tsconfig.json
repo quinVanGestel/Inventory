@@ -1,0 +1,33 @@
+// The default
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "types": [
+      "node"
+    ],
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "outDir": "dist"
+  },
+  "include": [
+    "**/*.ts"
+  ]
+}
+
+// Express.js says to use this
+// {
+//   "compilerOptions": {
+//     "target": "esnext",
+//     "module": "nodenext",
+//     "rewriteRelativeImportExtensions": true,
+//     "erasableSyntaxOnly": true,
+//     "verbatimModuleSyntax": true,
+//     "noEmit": true,
+//     "strict": true,
+//     "skipLibCheck": true
+//   }
+// }
