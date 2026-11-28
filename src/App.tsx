@@ -1,4 +1,4 @@
-import './DatabaseVisualisation.css'
+import './App.css'
 import exampleData from './ExampleData.json'
 
 
@@ -51,7 +51,7 @@ function columnHeaders(): React.JSX.Element {
     </tr>
 }
 
-export default function DatabaseVisualisation(): React.JSX.Element {
+export default function App(): React.JSX.Element {
     const items: ItemsInStockIndividual[] = exampleData.inventory.itemsInStockIndividual;
 
     return (
