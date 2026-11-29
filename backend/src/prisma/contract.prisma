@@ -1,21 +1,32 @@
 // use prisma-8
+// The above is not actually a comment but a part of the code. Wtf prisma why would you design your language like that
 
-model User {
-  id        Int                @id @default(autoincrement())
-  email     String             @unique
-  username  String?
-  name      String?
-  posts     Post[]
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+model PantryItems {
+  id             Int    @id @default(autoincrement())
+  ahId           Int
+  name           String
+  description    String
+  purchaseDate   DateString
+  expirationDate DateString
 }
 
-model Post {
-  id        Int                @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User               @relation(fields: [authorId], references: [id])
-  authorId  Int
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+model Pantry {
+  id                    Int    @id @default(autoincrement())
+  ahId                  Int
+  name                  String
+  description           String
+  amount                Int
+  expirationDateLowest  DateString
+  expirationDateHighest DateString
+  purchaseDateLowest    DateString
+  purchaseDateHighest   DateString
 }
+
+model AlbertHeijnItems {
+  id            Int    @id @default(autoincrement())
+  ahId          Int
+  name          String
+  description   String
+  shelfLifeDays Int
+}
+
