@@ -1,6 +1,6 @@
 services:
-  db:
-    image: postgres:18-alpine
+  database:
+    image: postgres:17-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: inventory_db
@@ -9,24 +9,25 @@ services:
     ports:
       - "127.0.0.1:${DATABASE_PORT}:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - inventory_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U app -d inventory_db"]
+      test: ["CMD-SHELL", "pg_isready -U admin -d inventory_db"]
       interval: 5s
       timeout: 3s
       retries: 20
 
   api:
     build:
-      context: ./backend
+      context: .
     environment:
       DATABASE_URL: ${DATABASE_URL}
       PORT: ${API_PORT}
     ports:
       - "${API_PORT}:3000"
     depends_on:
-      postgres:
+      database:
         condition: service_healthy
+    stop_grace_period: 1s
 
 volumes:
-  postgres_data:
+  inventory_data:

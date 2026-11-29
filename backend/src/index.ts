@@ -1,19 +1,19 @@
 import express, { type Express, type Request, type Response } from 'express';
 import { db } from "./prisma/db.ts";
 
-const host: string = String(process.env.HOST);
-const port: number = Number(process.env.API_PORT);
-const database = db.orm.public;
-const app: Express = express();
-app.use(express.json());
+const HOST: string = String(process.env.HOST);
+const PORT: number = Number(process.env.API_PORT);
+const DB = db.orm.public;
+const APP: Express = express();
+APP.use(express.json());
 
 
-app.get("/api/test/items", async (_req, res) => {
-  const items = await database.AlbertHeijnItems.all();
+APP.get("/api/test/items", async (_req, res) => {
+  const items = await DB.AlbertHeijnItems.all();
   res.json(items);
 });
 
-app.post("/api/test/items", async (req, res) => {
+APP.post("/api/test/items", async (req, res) => {
   const { ahId, name, description, shelfLifeDays } = req.body;
 
   if (
@@ -26,7 +26,7 @@ app.post("/api/test/items", async (req, res) => {
     return;
   }
 
-  const item = await database.AlbertHeijnItems.create({
+  const item = await DB.AlbertHeijnItems.create({
     ahId,
     name,
     description,
@@ -36,20 +36,27 @@ app.post("/api/test/items", async (req, res) => {
   res.status(201).json(item);
 });
 
-app.get("/api/health", (_req, res) => {
+APP.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
 });
 
-app.listen(port, host, () => {
-  console.log("API listening on http://"+host.toString()+":"+port.toString());
-});
-
-app.get("/api/health", (_req, res) => {
-  res.json({ status: "ok" });
-});
-
-app.get('/', (req: Request, res: Response) => {
+APP.get('/', (req: Request, res: Response) => {
   res.send('Hello Internet!');
 });
+
+
+const server = APP.listen(PORT, () => {
+  console.log(`Server is running on http://localhost:${PORT}`);
+});
+
+function shutdown() {
+  server.close(async () => {
+    await db.close();
+  });
+}
+process.on("SIGTERM", shutdown); // docker stop
+process.on("SIGINT", shutdown); // Ctrl+C
+
+
 
 console.log("Hello VSC!");
