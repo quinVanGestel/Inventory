@@ -29,4 +29,3 @@ model AlbertHeijnItems {
   description   String
   shelfLifeDays Int
 }
-
