@@ -1,6 +1,8 @@
 import express, { type Express, type Request, type Response } from 'express';
 import { db } from "./prisma/db.ts";
 
+const hostName: string = "localhost";
+const port: number = Number(process.env.EXPRESS_PORT);
 const database = db.orm.public;
 const app: Express = express();
 app.use(express.json());
@@ -38,33 +40,16 @@ app.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
 });
 
-app.listen(3000, "localhost", () => {
-  console.log("API listening on http://localhost:3000");
+app.listen(port, hostName, () => {
+  console.log("API listening on http://"+hostName+":"+port.toString());
 });
 
+app.get("/api/health", (_req, res) => {
+  res.json({ status: "ok" });
+});
 
+app.get('/', (req: Request, res: Response) => {
+  res.send('Hello Internet!');
+});
 
-
-
-
-
-
-
-
-
-
-// const port: number = Number(process.env.PORT ?? 3000);
-// const hostName: string = "localhost";
-// app.listen(port, hostName, () => {
-//   console.log(`API listening on port ${port}`);
-// });
-
-// app.get("/api/health", (_req, res) => {
-//   res.json({ status: "ok" });
-// });
-
-// app.get('/', (req: Request, res: Response) => {
-//   res.send('Hello Internet!');
-// });
-
-// console.log("Hello VSC!");
+console.log("Hello VSC!");
