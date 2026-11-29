@@ -9,7 +9,8 @@
     "start": "node app.ts",
     "db:destroy": "docker compose -f compose.dev.yaml down -v",
     "db:build": "docker compose -f compose.dev.yaml up -d",
-    "prisma:verify": "npx prisma db verify"
+    "prisma:verify": "npx prisma db verify",
+    "prisma:emit": "npx prisma contract emit"
   },
   "dependencies": {
     "@prisma/orm-postgres": "^8.0.0-rc.25",
