@@ -15,10 +15,13 @@ services:
       interval: 5s
       timeout: 2s
       retries: 20
+    volumes:
+      - data:/var/lib/postgresql/data
+      
 
   server:
     build:
-      context: .
+      context: backend/
       dockerfile: Dockerfile
     ports:
       - "3000:3000"
@@ -26,4 +29,16 @@ services:
       postgres_db:
         condition: service_healthy
     env_file:
-      - .env.prod
+      - backend/.env.prod
+
+  website:
+    image: nginx:alpine
+    container_name: local-website
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+
+volumes:
+  data:
