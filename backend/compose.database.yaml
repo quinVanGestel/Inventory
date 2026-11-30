@@ -1,17 +1,17 @@
 services:
   postgres_db:
     image: postgres:17
-    hostname: postgres_db
-    container_name: postgres_db
+    hostname: pg_db
+    container_name: postgres_database
     restart: always
     environment:
-      POSTGRES_DB: postgres
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: prisma
+      POSTGRES_DB: inventory
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: JmnjcvdM9A4any8hDo4JRRGtdgxx9WM9
     ports:
       - "5432:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      test: ["CMD-SHELL", "pg_isready -U admin -d inventory"]
       interval: 5s
       timeout: 2s
       retries: 20
