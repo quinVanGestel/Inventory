@@ -1,5 +1,4 @@
 # for testing n such
-
 services:
   database:
     image: postgres:17
