@@ -8,7 +8,10 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node src/index.ts",
     "db:migrate": "prisma db migrate --no-advance-ref",
-    "contract:emit": "prisma contract emit"
+    "contract:emit": "prisma contract emit",
+    
+    "build": "docker compose up --build -d"
+  
   },
   "dependencies": {
     "@prisma/orm-postgres": "^8.0.0-rc.25",
