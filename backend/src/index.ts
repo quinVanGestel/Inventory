@@ -1,31 +1,35 @@
-import express from "express";
-import { db } from "./prisma/db.ts";
+import express from "express"; // AI: Import Express to create the HTTP server.
+import { db } from "./prisma/db.ts"; // AI: Import the Prisma database client.
 
-const app = express();
-app.use(express.json());
+const app = express(); // AI: Create the Express application.
+app.use(express.json()); // AI: Parse incoming JSON request bodies.
 
-// Report whether any users exist
-app.get("/", async (req, res) => {
-  const { total } = await db.orm.public.User.aggregate((a) => ({
-    total: a.count(),
+// AI: Report whether any users exist.
+app.get("/", async (req, res) => { // AI: Handle GET requests to the root URL.
+  const { total } = await db.orm.public.AlbertHeijnItems.aggregate((a) => ({ // AI: Count the User records.
+    total: a.count(), // AI: Return the count as the `total` field.
   }));
-  res.json(
-    total === 0
-      ? "No users have been added yet."
-      : "Some users have been added to the database.",
-  );
+
+  let allTheItems = await db.orm.public.AlbertHeijnItems.all();
+
+  if (total == 0) {
+    res.json("No items have been added yet.");
+    return;
+  }
+
+  res.json("here's the first one: " + allTheItems[0].name);
 });
 
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = Number(process.env.PORT) || 3000; // AI: Use the PORT environment variable, or default to 3000.
 
-const server = app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
+const server = app.listen(PORT, () => { // AI: Start listening for HTTP requests on the configured port.
+  console.log(`Server is running on http://localhost:${PORT}`); // AI: Log the local server address.
 });
 
-function shutdown() {
-  server.close(async () => {
-    await db.close();
+function shutdown() { // AI: Gracefully close the server when it receives a shutdown signal.
+  server.close(async () => { // AI: Wait for active HTTP connections to finish before closing the database.
+    await db.close(); // AI: Close the database connection.
   });
 }
-process.on("SIGTERM", shutdown); // docker stop
-process.on("SIGINT", shutdown); // Ctrl+C
+process.on("SIGTERM", shutdown); // AI: Shut down cleanly when Docker sends SIGTERM.
+process.on("SIGINT", shutdown); // AI: Shut down cleanly when interrupted, such as with Ctrl+C.
