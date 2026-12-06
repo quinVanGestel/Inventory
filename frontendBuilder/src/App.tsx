@@ -4,7 +4,7 @@ import './App.css'
 export default function App(): React.JSX.Element {
     // let response: Promise<string> = FetchData();
     let [message, setMessage] = useState("Can't find the data :(");
-    let [error, setError] = useState("Aw balls, got an error");
+    let [error, setError] = useState("");
 
     useEffect(() => {
         FetchData()
