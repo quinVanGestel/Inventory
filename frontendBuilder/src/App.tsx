@@ -1,65 +1,34 @@
+import { useEffect, useState } from 'react';
 import './App.css'
-import exampleData from './ExampleData.json'
-
-
-type ItemsInStockIndividual = {
-    id: number;
-    ahId: number;
-    name: string;
-    description: string;
-    purchaseDate: string;
-    expirationDate: string;
-}
-
-function returnRow(item: ItemsInStockIndividual): React.JSX.Element {
-    return <tr>
-        <td className='id'>
-            {item.id}
-        </td>
-        <td className='ahId'>
-            {item.ahId}
-        </td>
-        <td className='name'>
-            {item.name}
-        </td>
-        <td className='purchaseDate'>
-            {item.purchaseDate}
-        </td>
-        <td className='expirationDate'>
-            {item.expirationDate}
-        </td>
-    </tr>;
-}
-
-function columnHeaders(): React.JSX.Element {
-    return <tr >
-        <th scope='col' className='id'>
-            ID
-        </th>
-        <th scope='col' className='ahId'>
-            AH ID
-        </th>
-        <th scope='col' className='name'>
-            NAME
-        </th>
-        <th scope='col' className='purchaseDate'>
-            PURCHASE DATE
-        </th>
-        <th scope='col' className='expirationDate'>
-            EXPIRATION DATE
-        </th>
-    </tr>
-}
 
 export default function App(): React.JSX.Element {
-    const items: ItemsInStockIndividual[] = exampleData.inventory.itemsInStockIndividual;
+    // let response: Promise<string> = FetchData();
+    let [message, setMessage] = useState("Can't find the data :(");
+    let [error, setError] = useState("Aw balls, got an error");
 
-    return (
-        <section >
-            <table>
-                <thead>{columnHeaders()}</thead>
-                <tbody>{items.map((item) => returnRow(item))}</tbody>
-            </table>
-        </section>
-    )
+    useEffect(() => {
+        FetchData()
+            .then(setMessage)
+            .catch((err: unknown) => {
+                setError(err instanceof Error ? err.message : "It no worky but at least useEffect told me that rather than it just defaulting ig");
+            });
+    }, []);
+
+    if (error) {
+        return <div>Error: {error}</div>;
+    }
+
+    return <div>{message}</div>;
+}
+
+async function FetchData(): Promise<string> {
+    let response: Response = await fetch("http://localhost:3000/");
+
+    if (!response.ok) {
+        throw new Error(`Request failed: ${response.status}`);
+    }
+    let thingToReturn: string = "If you are seeing this, something has gone wrong.";
+    thingToReturn = (await response.json()) as string;
+
+    return thingToReturn;
 }

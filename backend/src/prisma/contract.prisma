@@ -1,16 +1,16 @@
 // use prisma-8
-model PantryItems {
-  id             Int        @id @default(autoincrement())
-  ahId           Int
-  // name           String
-  // description    String
-  recordDate     DateString
-  // expirationDate DateString
+model ItemsInStockIndividual {
+  id             Int    @id @default(autoincrement())
+  itemTypeID     Int
+  name           String
+  description    String
+  purchaseDate   String
+  expirationDate String
 }
 
-model PantryOverview {
-  id                    Int    @id @default(autoincrement())
-  ahId                  Int
+model ItemsInStockConglomerate {
+  id                    Int
+  itemTypeID            Int
   name                  String
   description           String
   amount                Int
@@ -20,10 +20,10 @@ model PantryOverview {
   purchaseDateHighest   DateString
 }
 
-model AlbertHeijnItems {
+model KnownProducts {
   id            Int    @id @default(autoincrement())
-  ahId          Int
   name          String
   description   String
   shelfLifeDays Int
+  aHId          Int // Make -1 if not from ah
 }
