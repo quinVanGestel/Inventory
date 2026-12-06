@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'27eb9bcd81974d34eb667731d9c24f6c4ef138ad965bfba8c398c641b5bdf6eb'>;
+  StorageHashBase<'6a2f15be5378ba0f39c724d44b06961f251fdeac28ce38f06d56d717ee1e33b1'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -317,12 +317,25 @@ export namespace Models {
     recordDate: FieldOutputTypes['public']['PantryItems']['recordDate'];
     readonly [RelationKeys]?: never;
   };
+  export type public_PantryOverview = {
+    ahId: FieldOutputTypes['public']['PantryOverview']['ahId'];
+    amount: FieldOutputTypes['public']['PantryOverview']['amount'];
+    description: FieldOutputTypes['public']['PantryOverview']['description'];
+    expirationDateHighest: FieldOutputTypes['public']['PantryOverview']['expirationDateHighest'];
+    expirationDateLowest: FieldOutputTypes['public']['PantryOverview']['expirationDateLowest'];
+    id: FieldOutputTypes['public']['PantryOverview']['id'];
+    name: FieldOutputTypes['public']['PantryOverview']['name'];
+    purchaseDateHighest: FieldOutputTypes['public']['PantryOverview']['purchaseDateHighest'];
+    purchaseDateLowest: FieldOutputTypes['public']['PantryOverview']['purchaseDateLowest'];
+    readonly [RelationKeys]?: never;
+  };
 }
 
 export declare const models: {
   public: {
     AlbertHeijnItems: Models.public_AlbertHeijnItems;
     PantryItems: Models.public_PantryItems;
+    PantryOverview: Models.public_PantryOverview;
   };
 };
 
@@ -416,6 +429,72 @@ type ContractBase = Omit<
               indexes: readonly [];
               foreignKeys: readonly [];
             };
+            readonly PantryOverview: {
+              columns: {
+                readonly ahId: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly amount: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly description: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly expirationDateHighest: {
+                  readonly dataType: 'pg/date';
+                  readonly codecId: 'pg/date-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly expirationDateLowest: {
+                  readonly dataType: 'pg/date';
+                  readonly codecId: 'pg/date-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly purchaseDateHighest: {
+                  readonly dataType: 'pg/date';
+                  readonly codecId: 'pg/date-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly purchaseDateLowest: {
+                  readonly dataType: 'pg/date';
+                  readonly codecId: 'pg/date-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
           };
         };
       };
@@ -434,6 +513,10 @@ type ContractBase = Omit<
     readonly PantryItems: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'PantryItems';
+    };
+    readonly PantryOverview: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'PantryOverview';
     };
   };
   readonly domain: {
@@ -499,6 +582,62 @@ type ContractBase = Omit<
                 readonly ahId: { readonly column: 'ahId' };
                 readonly id: { readonly column: 'id' };
                 readonly recordDate: { readonly column: 'recordDate' };
+              };
+            };
+          };
+          readonly PantryOverview: {
+            readonly fields: {
+              readonly ahId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly amount: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly description: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly expirationDateHighest: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
+              };
+              readonly expirationDateLowest: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly purchaseDateHighest: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
+              };
+              readonly purchaseDateLowest: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'PantryOverview';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly ahId: { readonly column: 'ahId' };
+                readonly amount: { readonly column: 'amount' };
+                readonly description: { readonly column: 'description' };
+                readonly expirationDateHighest: { readonly column: 'expirationDateHighest' };
+                readonly expirationDateLowest: { readonly column: 'expirationDateLowest' };
+                readonly id: { readonly column: 'id' };
+                readonly name: { readonly column: 'name' };
+                readonly purchaseDateHighest: { readonly column: 'purchaseDateHighest' };
+                readonly purchaseDateLowest: { readonly column: 'purchaseDateLowest' };
               };
             };
           };

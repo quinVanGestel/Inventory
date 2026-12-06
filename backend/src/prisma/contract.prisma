@@ -8,17 +8,18 @@ model PantryItems {
   // expirationDate DateString
 }
 
-// model Pantry {
-//   id                    Int    @id @default(autoincrement())
-//   ahId                  Int
-//   name                  String
-//   description           String
-//   amount                Int
-//   expirationDateLowest  DateString
-//   expirationDateHighest DateString
-//   purchaseDateLowest    DateString
-//   purchaseDateHighest   DateString
-// }
+model PantryOverview {
+  id                    Int    @id @default(autoincrement())
+  ahId                  Int
+  name                  String
+  description           String
+  amount                Int
+  expirationDateLowest  DateString
+  expirationDateHighest DateString
+  purchaseDateLowest    DateString
+  purchaseDateHighest   DateString
+}
+
 model AlbertHeijnItems {
   id            Int    @id @default(autoincrement())
   ahId          Int
