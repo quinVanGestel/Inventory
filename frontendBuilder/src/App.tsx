@@ -5,8 +5,27 @@ import './App.css'
 
 //#region Page builders
 export default function App(): React.JSX.Element {
+    let [message, error] = useFetchData();
 
+    let finalMessage: string;
+    finalMessage = message;
 
+    if (error) {
+        finalMessage = "Error: " + error;
+    }
+
+    let finalPage: React.JSX.Element = <div>
+        <p>Frontend version 1.0</p>
+        <p>The message I have been told to display today be: </p>
+        <p>{finalMessage}</p>
+    </div>;
+
+    return finalPage;
+}
+//#endregion
+
+//#region Data handling
+function useFetchData(): [string, string] {
     let [message, setMessage] = useState("Can't find the data :(");
     let [error, setError] = useState("");
 
@@ -18,27 +37,16 @@ export default function App(): React.JSX.Element {
             });
     }, []);
 
-    if (error) {
-        return <div>Error: {error}</div>;
-    }
-
-
-    let finalPage: React.JSX.Element = <div>
-        <p>The message I have been told to display today be: </p>
-        <p>{message}</p>
-    </div>;
-
-    return finalPage;
+    return [message, error];
 }
-//#endregion
 
-//#region Data handling
 async function FetchData(): Promise<string> {
     let response: Response = await fetch("http://localhost:3000/");
 
     if (!response.ok) {
         throw new Error(`Request failed: ${response.status}`);
     }
+
     let thingToReturn: string = "If you are seeing this, something has gone wrong.";
     thingToReturn = (await response.json()) as string;
 
