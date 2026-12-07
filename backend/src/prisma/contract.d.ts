@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'6a2f15be5378ba0f39c724d44b06961f251fdeac28ce38f06d56d717ee1e33b1'>;
+  StorageHashBase<'e419e3a7e38d8f1c4c445bff8a8e46f231783d77b387f28150d96311f6ed7e5c'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -303,39 +303,42 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
-  export type public_AlbertHeijnItems = {
-    ahId: FieldOutputTypes['public']['AlbertHeijnItems']['ahId'];
-    description: FieldOutputTypes['public']['AlbertHeijnItems']['description'];
-    id: FieldOutputTypes['public']['AlbertHeijnItems']['id'];
-    name: FieldOutputTypes['public']['AlbertHeijnItems']['name'];
-    shelfLifeDays: FieldOutputTypes['public']['AlbertHeijnItems']['shelfLifeDays'];
+  export type public_ItemsInStockConglomerate = {
+    amount: FieldOutputTypes['public']['ItemsInStockConglomerate']['amount'];
+    description: FieldOutputTypes['public']['ItemsInStockConglomerate']['description'];
+    expirationDateHighest: FieldOutputTypes['public']['ItemsInStockConglomerate']['expirationDateHighest'];
+    expirationDateLowest: FieldOutputTypes['public']['ItemsInStockConglomerate']['expirationDateLowest'];
+    id: FieldOutputTypes['public']['ItemsInStockConglomerate']['id'];
+    itemTypeID: FieldOutputTypes['public']['ItemsInStockConglomerate']['itemTypeID'];
+    name: FieldOutputTypes['public']['ItemsInStockConglomerate']['name'];
+    purchaseDateHighest: FieldOutputTypes['public']['ItemsInStockConglomerate']['purchaseDateHighest'];
+    purchaseDateLowest: FieldOutputTypes['public']['ItemsInStockConglomerate']['purchaseDateLowest'];
     readonly [RelationKeys]?: never;
   };
-  export type public_PantryItems = {
-    ahId: FieldOutputTypes['public']['PantryItems']['ahId'];
-    id: FieldOutputTypes['public']['PantryItems']['id'];
-    recordDate: FieldOutputTypes['public']['PantryItems']['recordDate'];
+  export type public_ItemsInStockIndividual = {
+    description: FieldOutputTypes['public']['ItemsInStockIndividual']['description'];
+    expirationDate: FieldOutputTypes['public']['ItemsInStockIndividual']['expirationDate'];
+    id: FieldOutputTypes['public']['ItemsInStockIndividual']['id'];
+    itemTypeID: FieldOutputTypes['public']['ItemsInStockIndividual']['itemTypeID'];
+    name: FieldOutputTypes['public']['ItemsInStockIndividual']['name'];
+    purchaseDate: FieldOutputTypes['public']['ItemsInStockIndividual']['purchaseDate'];
     readonly [RelationKeys]?: never;
   };
-  export type public_PantryOverview = {
-    ahId: FieldOutputTypes['public']['PantryOverview']['ahId'];
-    amount: FieldOutputTypes['public']['PantryOverview']['amount'];
-    description: FieldOutputTypes['public']['PantryOverview']['description'];
-    expirationDateHighest: FieldOutputTypes['public']['PantryOverview']['expirationDateHighest'];
-    expirationDateLowest: FieldOutputTypes['public']['PantryOverview']['expirationDateLowest'];
-    id: FieldOutputTypes['public']['PantryOverview']['id'];
-    name: FieldOutputTypes['public']['PantryOverview']['name'];
-    purchaseDateHighest: FieldOutputTypes['public']['PantryOverview']['purchaseDateHighest'];
-    purchaseDateLowest: FieldOutputTypes['public']['PantryOverview']['purchaseDateLowest'];
+  export type public_KnownProducts = {
+    aHId: FieldOutputTypes['public']['KnownProducts']['aHId'];
+    description: FieldOutputTypes['public']['KnownProducts']['description'];
+    id: FieldOutputTypes['public']['KnownProducts']['id'];
+    name: FieldOutputTypes['public']['KnownProducts']['name'];
+    shelfLifeDays: FieldOutputTypes['public']['KnownProducts']['shelfLifeDays'];
     readonly [RelationKeys]?: never;
   };
 }
 
 export declare const models: {
   public: {
-    AlbertHeijnItems: Models.public_AlbertHeijnItems;
-    PantryItems: Models.public_PantryItems;
-    PantryOverview: Models.public_PantryOverview;
+    ItemsInStockConglomerate: Models.public_ItemsInStockConglomerate;
+    ItemsInStockIndividual: Models.public_ItemsInStockIndividual;
+    KnownProducts: Models.public_KnownProducts;
   };
 };
 
@@ -357,9 +360,118 @@ type ContractBase = Omit<
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
-            readonly AlbertHeijnItems: {
+            readonly ItemsInStockConglomerate: {
               columns: {
-                readonly ahId: {
+                readonly amount: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly description: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly expirationDateHighest: {
+                  readonly dataType: 'pg/date';
+                  readonly codecId: 'pg/date-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly expirationDateLowest: {
+                  readonly dataType: 'pg/date';
+                  readonly codecId: 'pg/date-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly itemTypeID: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly purchaseDateHighest: {
+                  readonly dataType: 'pg/date';
+                  readonly codecId: 'pg/date-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly purchaseDateLowest: {
+                  readonly dataType: 'pg/date';
+                  readonly codecId: 'pg/date-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
+            readonly ItemsInStockIndividual: {
+              columns: {
+                readonly description: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly expirationDate: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+                readonly itemTypeID: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly purchaseDate: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
+            readonly KnownProducts: {
+              columns: {
+                readonly aHId: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
                   readonly nullable: false;
@@ -399,102 +511,6 @@ type ContractBase = Omit<
               indexes: readonly [];
               foreignKeys: readonly [];
             };
-            readonly PantryItems: {
-              columns: {
-                readonly ahId: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly id: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
-                  readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'function';
-                    readonly expression: 'autoincrement()';
-                  };
-                  readonly many: false;
-                };
-                readonly recordDate: {
-                  readonly dataType: 'pg/date';
-                  readonly codecId: 'pg/date-string@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-              };
-              primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [];
-              indexes: readonly [];
-              foreignKeys: readonly [];
-            };
-            readonly PantryOverview: {
-              columns: {
-                readonly ahId: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly amount: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly description: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly expirationDateHighest: {
-                  readonly dataType: 'pg/date';
-                  readonly codecId: 'pg/date-string@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly expirationDateLowest: {
-                  readonly dataType: 'pg/date';
-                  readonly codecId: 'pg/date-string@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly id: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
-                  readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'function';
-                    readonly expression: 'autoincrement()';
-                  };
-                  readonly many: false;
-                };
-                readonly name: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly purchaseDateHighest: {
-                  readonly dataType: 'pg/date';
-                  readonly codecId: 'pg/date-string@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly purchaseDateLowest: {
-                  readonly dataType: 'pg/date';
-                  readonly codecId: 'pg/date-string@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-              };
-              primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [];
-              indexes: readonly [];
-              foreignKeys: readonly [];
-            };
           };
         };
       };
@@ -506,26 +522,123 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
-    readonly AlbertHeijnItems: {
+    readonly ItemsInStockConglomerate: {
       readonly namespace: 'public' & NamespaceId;
-      readonly model: 'AlbertHeijnItems';
+      readonly model: 'ItemsInStockConglomerate';
     };
-    readonly PantryItems: {
+    readonly ItemsInStockIndividual: {
       readonly namespace: 'public' & NamespaceId;
-      readonly model: 'PantryItems';
+      readonly model: 'ItemsInStockIndividual';
     };
-    readonly PantryOverview: {
+    readonly KnownProducts: {
       readonly namespace: 'public' & NamespaceId;
-      readonly model: 'PantryOverview';
+      readonly model: 'KnownProducts';
     };
   };
   readonly domain: {
     readonly namespaces: {
       readonly public: {
         readonly models: {
-          readonly AlbertHeijnItems: {
+          readonly ItemsInStockConglomerate: {
             readonly fields: {
-              readonly ahId: {
+              readonly amount: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly description: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly expirationDateHighest: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
+              };
+              readonly expirationDateLowest: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly itemTypeID: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly purchaseDateHighest: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
+              };
+              readonly purchaseDateLowest: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'ItemsInStockConglomerate';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly amount: { readonly column: 'amount' };
+                readonly description: { readonly column: 'description' };
+                readonly expirationDateHighest: { readonly column: 'expirationDateHighest' };
+                readonly expirationDateLowest: { readonly column: 'expirationDateLowest' };
+                readonly id: { readonly column: 'id' };
+                readonly itemTypeID: { readonly column: 'itemTypeID' };
+                readonly name: { readonly column: 'name' };
+                readonly purchaseDateHighest: { readonly column: 'purchaseDateHighest' };
+                readonly purchaseDateLowest: { readonly column: 'purchaseDateLowest' };
+              };
+            };
+          };
+          readonly ItemsInStockIndividual: {
+            readonly fields: {
+              readonly description: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly expirationDate: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly itemTypeID: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly purchaseDate: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'ItemsInStockIndividual';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly description: { readonly column: 'description' };
+                readonly expirationDate: { readonly column: 'expirationDate' };
+                readonly id: { readonly column: 'id' };
+                readonly itemTypeID: { readonly column: 'itemTypeID' };
+                readonly name: { readonly column: 'name' };
+                readonly purchaseDate: { readonly column: 'purchaseDate' };
+              };
+            };
+          };
+          readonly KnownProducts: {
+            readonly fields: {
+              readonly aHId: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
@@ -548,96 +661,14 @@ type ContractBase = Omit<
             };
             readonly relations: Record<string, never>;
             readonly storage: {
-              readonly table: 'AlbertHeijnItems';
+              readonly table: 'KnownProducts';
               readonly namespaceId: 'public';
               readonly fields: {
-                readonly ahId: { readonly column: 'ahId' };
+                readonly aHId: { readonly column: 'aHId' };
                 readonly description: { readonly column: 'description' };
                 readonly id: { readonly column: 'id' };
                 readonly name: { readonly column: 'name' };
                 readonly shelfLifeDays: { readonly column: 'shelfLifeDays' };
-              };
-            };
-          };
-          readonly PantryItems: {
-            readonly fields: {
-              readonly ahId: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
-              };
-              readonly id: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
-              };
-              readonly recordDate: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
-              };
-            };
-            readonly relations: Record<string, never>;
-            readonly storage: {
-              readonly table: 'PantryItems';
-              readonly namespaceId: 'public';
-              readonly fields: {
-                readonly ahId: { readonly column: 'ahId' };
-                readonly id: { readonly column: 'id' };
-                readonly recordDate: { readonly column: 'recordDate' };
-              };
-            };
-          };
-          readonly PantryOverview: {
-            readonly fields: {
-              readonly ahId: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
-              };
-              readonly amount: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
-              };
-              readonly description: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly expirationDateHighest: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
-              };
-              readonly expirationDateLowest: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
-              };
-              readonly id: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
-              };
-              readonly name: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly purchaseDateHighest: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
-              };
-              readonly purchaseDateLowest: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
-              };
-            };
-            readonly relations: Record<string, never>;
-            readonly storage: {
-              readonly table: 'PantryOverview';
-              readonly namespaceId: 'public';
-              readonly fields: {
-                readonly ahId: { readonly column: 'ahId' };
-                readonly amount: { readonly column: 'amount' };
-                readonly description: { readonly column: 'description' };
-                readonly expirationDateHighest: { readonly column: 'expirationDateHighest' };
-                readonly expirationDateLowest: { readonly column: 'expirationDateLowest' };
-                readonly id: { readonly column: 'id' };
-                readonly name: { readonly column: 'name' };
-                readonly purchaseDateHighest: { readonly column: 'purchaseDateHighest' };
-                readonly purchaseDateLowest: { readonly column: 'purchaseDateLowest' };
               };
             };
           };

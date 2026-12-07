@@ -1,0 +1,284 @@
+[
+  {
+    "id": "dropTable.AlbertHeijnItems",
+    "label": "Drop table \"AlbertHeijnItems\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "AlbertHeijnItems"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"AlbertHeijnItems\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AlbertHeijnItems\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"AlbertHeijnItems\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop table \"AlbertHeijnItems\"",
+        "sql": "DROP TABLE \"public\".\"AlbertHeijnItems\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"AlbertHeijnItems\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AlbertHeijnItems\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"AlbertHeijnItems\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropTable.PantryItems",
+    "label": "Drop table \"PantryItems\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "PantryItems"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"PantryItems\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"PantryItems\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"PantryItems\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop table \"PantryItems\"",
+        "sql": "DROP TABLE \"public\".\"PantryItems\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"PantryItems\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"PantryItems\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"PantryItems\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropTable.PantryOverview",
+    "label": "Drop table \"PantryOverview\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "PantryOverview"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"PantryOverview\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"PantryOverview\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"PantryOverview\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop table \"PantryOverview\"",
+        "sql": "DROP TABLE \"public\".\"PantryOverview\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"PantryOverview\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"PantryOverview\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"PantryOverview\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.ItemsInStockConglomerate",
+    "label": "Create table \"ItemsInStockConglomerate\"",
+    "summary": "Creates table \"ItemsInStockConglomerate\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "ItemsInStockConglomerate"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"ItemsInStockConglomerate\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ItemsInStockConglomerate\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"ItemsInStockConglomerate\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"ItemsInStockConglomerate\"",
+        "sql": "CREATE TABLE \"public\".\"ItemsInStockConglomerate\" (\n  \"amount\" int4 NOT NULL,\n  \"description\" text NOT NULL,\n  \"expirationDateHighest\" date NOT NULL,\n  \"expirationDateLowest\" date NOT NULL,\n  \"id\" int4 NOT NULL,\n  \"itemTypeID\" int4 NOT NULL,\n  \"name\" text NOT NULL,\n  \"purchaseDateHighest\" date NOT NULL,\n  \"purchaseDateLowest\" date NOT NULL\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"ItemsInStockConglomerate\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"ItemsInStockConglomerate\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"ItemsInStockConglomerate\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.ItemsInStockIndividual",
+    "label": "Create table \"ItemsInStockIndividual\"",
+    "summary": "Creates table \"ItemsInStockIndividual\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "ItemsInStockIndividual"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"ItemsInStockIndividual\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"ItemsInStockIndividual\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"ItemsInStockIndividual\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"ItemsInStockIndividual\"",
+        "sql": "CREATE TABLE \"public\".\"ItemsInStockIndividual\" (\n  \"description\" text NOT NULL,\n  \"expirationDate\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"itemTypeID\" int4 NOT NULL,\n  \"name\" text NOT NULL,\n  \"purchaseDate\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"ItemsInStockIndividual\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"ItemsInStockIndividual\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"ItemsInStockIndividual\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.KnownProducts",
+    "label": "Create table \"KnownProducts\"",
+    "summary": "Creates table \"KnownProducts\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "KnownProducts"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"KnownProducts\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"KnownProducts\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"KnownProducts\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"KnownProducts\"",
+        "sql": "CREATE TABLE \"public\".\"KnownProducts\" (\n  \"aHId\" int4 NOT NULL,\n  \"description\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"name\" text NOT NULL,\n  \"shelfLifeDays\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"KnownProducts\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"KnownProducts\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"KnownProducts\""
+        }
+      }
+    ]
+  }
+]

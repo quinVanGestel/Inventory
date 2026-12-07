@@ -1,8 +1,12 @@
+//#region Imports
 import { useEffect, useState } from 'react';
 import './App.css'
+//#endregion
 
+//#region Page builders
 export default function App(): React.JSX.Element {
-    // let response: Promise<string> = FetchData();
+
+
     let [message, setMessage] = useState("Can't find the data :(");
     let [error, setError] = useState("");
 
@@ -18,9 +22,17 @@ export default function App(): React.JSX.Element {
         return <div>Error: {error}</div>;
     }
 
-    return <div>{message}</div>;
-}
 
+    let finalPage: React.JSX.Element = <div>
+        <p>The message I have been told to display today be: </p>
+        <p>{message}</p>
+    </div>;
+
+    return finalPage;
+}
+//#endregion
+
+//#region Data handling
 async function FetchData(): Promise<string> {
     let response: Response = await fetch("http://localhost:3000/");
 
@@ -32,3 +44,4 @@ async function FetchData(): Promise<string> {
 
     return thingToReturn;
 }
+//#endregion

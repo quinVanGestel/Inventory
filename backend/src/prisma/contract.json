@@ -4,16 +4,16 @@
   "target": "postgres",
   "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
   "roots": {
-    "AlbertHeijnItems": {
-      "model": "AlbertHeijnItems",
+    "ItemsInStockConglomerate": {
+      "model": "ItemsInStockConglomerate",
       "namespace": "public"
     },
-    "PantryItems": {
-      "model": "PantryItems",
+    "ItemsInStockIndividual": {
+      "model": "ItemsInStockIndividual",
       "namespace": "public"
     },
-    "PantryOverview": {
-      "model": "PantryOverview",
+    "KnownProducts": {
+      "model": "KnownProducts",
       "namespace": "public"
     }
   },
@@ -21,9 +21,181 @@
     "namespaces": {
       "public": {
         "models": {
-          "AlbertHeijnItems": {
+          "ItemsInStockConglomerate": {
             "fields": {
-              "ahId": {
+              "amount": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "description": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "expirationDateHighest": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "expirationDateLowest": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "itemTypeID": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "purchaseDateHighest": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "purchaseDateLowest": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "fields": {
+                "amount": {
+                  "column": "amount"
+                },
+                "description": {
+                  "column": "description"
+                },
+                "expirationDateHighest": {
+                  "column": "expirationDateHighest"
+                },
+                "expirationDateLowest": {
+                  "column": "expirationDateLowest"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "itemTypeID": {
+                  "column": "itemTypeID"
+                },
+                "name": {
+                  "column": "name"
+                },
+                "purchaseDateHighest": {
+                  "column": "purchaseDateHighest"
+                },
+                "purchaseDateLowest": {
+                  "column": "purchaseDateLowest"
+                }
+              },
+              "namespaceId": "public",
+              "table": "ItemsInStockConglomerate"
+            }
+          },
+          "ItemsInStockIndividual": {
+            "fields": {
+              "description": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "expirationDate": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "itemTypeID": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "purchaseDate": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "fields": {
+                "description": {
+                  "column": "description"
+                },
+                "expirationDate": {
+                  "column": "expirationDate"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "itemTypeID": {
+                  "column": "itemTypeID"
+                },
+                "name": {
+                  "column": "name"
+                },
+                "purchaseDate": {
+                  "column": "purchaseDate"
+                }
+              },
+              "namespaceId": "public",
+              "table": "ItemsInStockIndividual"
+            }
+          },
+          "KnownProducts": {
+            "fields": {
+              "aHId": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
@@ -62,8 +234,8 @@
             "relations": {},
             "storage": {
               "fields": {
-                "ahId": {
-                  "column": "ahId"
+                "aHId": {
+                  "column": "aHId"
                 },
                 "description": {
                   "column": "description"
@@ -79,149 +251,7 @@
                 }
               },
               "namespaceId": "public",
-              "table": "AlbertHeijnItems"
-            }
-          },
-          "PantryItems": {
-            "fields": {
-              "ahId": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/int4@1",
-                  "kind": "scalar"
-                }
-              },
-              "id": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/int4@1",
-                  "kind": "scalar"
-                }
-              },
-              "recordDate": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/date-string@1",
-                  "kind": "scalar"
-                }
-              }
-            },
-            "relations": {},
-            "storage": {
-              "fields": {
-                "ahId": {
-                  "column": "ahId"
-                },
-                "id": {
-                  "column": "id"
-                },
-                "recordDate": {
-                  "column": "recordDate"
-                }
-              },
-              "namespaceId": "public",
-              "table": "PantryItems"
-            }
-          },
-          "PantryOverview": {
-            "fields": {
-              "ahId": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/int4@1",
-                  "kind": "scalar"
-                }
-              },
-              "amount": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/int4@1",
-                  "kind": "scalar"
-                }
-              },
-              "description": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
-              },
-              "expirationDateHighest": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/date-string@1",
-                  "kind": "scalar"
-                }
-              },
-              "expirationDateLowest": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/date-string@1",
-                  "kind": "scalar"
-                }
-              },
-              "id": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/int4@1",
-                  "kind": "scalar"
-                }
-              },
-              "name": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
-              },
-              "purchaseDateHighest": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/date-string@1",
-                  "kind": "scalar"
-                }
-              },
-              "purchaseDateLowest": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/date-string@1",
-                  "kind": "scalar"
-                }
-              }
-            },
-            "relations": {},
-            "storage": {
-              "fields": {
-                "ahId": {
-                  "column": "ahId"
-                },
-                "amount": {
-                  "column": "amount"
-                },
-                "description": {
-                  "column": "description"
-                },
-                "expirationDateHighest": {
-                  "column": "expirationDateHighest"
-                },
-                "expirationDateLowest": {
-                  "column": "expirationDateLowest"
-                },
-                "id": {
-                  "column": "id"
-                },
-                "name": {
-                  "column": "name"
-                },
-                "purchaseDateHighest": {
-                  "column": "purchaseDateHighest"
-                },
-                "purchaseDateLowest": {
-                  "column": "purchaseDateLowest"
-                }
-              },
-              "namespaceId": "public",
-              "table": "PantryOverview"
+              "table": "KnownProducts"
             }
           }
         }
@@ -233,9 +263,107 @@
       "public": {
         "entries": {
           "table": {
-            "AlbertHeijnItems": {
+            "ItemsInStockConglomerate": {
               "columns": {
-                "ahId": {
+                "amount": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "description": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "expirationDateHighest": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": false
+                },
+                "expirationDateLowest": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "itemTypeID": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "purchaseDateHighest": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": false
+                },
+                "purchaseDateLowest": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "uniques": []
+            },
+            "ItemsInStockIndividual": {
+              "columns": {
+                "description": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "expirationDate": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "itemTypeID": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "purchaseDate": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
+            "KnownProducts": {
+              "columns": {
+                "aHId": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
                   "nullable": false
@@ -262,98 +390,6 @@
                 "shelfLifeDays": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
-                  "nullable": false
-                }
-              },
-              "foreignKeys": [],
-              "indexes": [],
-              "primaryKey": {
-                "columns": [
-                  "id"
-                ]
-              },
-              "uniques": []
-            },
-            "PantryItems": {
-              "columns": {
-                "ahId": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "nullable": false
-                },
-                "id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "default": {
-                    "expression": "autoincrement()",
-                    "kind": "function"
-                  },
-                  "nullable": false
-                },
-                "recordDate": {
-                  "codecId": "pg/date-string@1",
-                  "dataType": "pg/date",
-                  "nullable": false
-                }
-              },
-              "foreignKeys": [],
-              "indexes": [],
-              "primaryKey": {
-                "columns": [
-                  "id"
-                ]
-              },
-              "uniques": []
-            },
-            "PantryOverview": {
-              "columns": {
-                "ahId": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "nullable": false
-                },
-                "amount": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "nullable": false
-                },
-                "description": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
-                },
-                "expirationDateHighest": {
-                  "codecId": "pg/date-string@1",
-                  "dataType": "pg/date",
-                  "nullable": false
-                },
-                "expirationDateLowest": {
-                  "codecId": "pg/date-string@1",
-                  "dataType": "pg/date",
-                  "nullable": false
-                },
-                "id": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "default": {
-                    "expression": "autoincrement()",
-                    "kind": "function"
-                  },
-                  "nullable": false
-                },
-                "name": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
-                },
-                "purchaseDateHighest": {
-                  "codecId": "pg/date-string@1",
-                  "dataType": "pg/date",
-                  "nullable": false
-                },
-                "purchaseDateLowest": {
-                  "codecId": "pg/date-string@1",
-                  "dataType": "pg/date",
                   "nullable": false
                 }
               },
@@ -372,7 +408,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "6a2f15be5378ba0f39c724d44b06961f251fdeac28ce38f06d56d717ee1e33b1"
+    "storageHash": "e419e3a7e38d8f1c4c445bff8a8e46f231783d77b387f28150d96311f6ed7e5c"
   },
   "capabilities": {
     "postgres": {
