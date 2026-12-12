@@ -20,7 +20,7 @@ services:
 
   api:
     build:
-      context: backend/
+      context: apiTS/
       dockerfile: Dockerfile
     ports:
       - "${API_PORT}:3000"
