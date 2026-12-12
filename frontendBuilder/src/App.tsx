@@ -3,8 +3,9 @@ import { useEffect, useState } from 'react';
 import './App.css'
 //#endregion
 
-//#region Page builders
+//#region Exporter
 export default function App(): React.JSX.Element {
+    
     let [message, error] = useFetchData();
 
     let finalMessage: string;
@@ -22,6 +23,10 @@ export default function App(): React.JSX.Element {
 
     return finalPage;
 }
+//#endregion
+
+//#region Page Builders
+
 //#endregion
 
 //#region Data handling
