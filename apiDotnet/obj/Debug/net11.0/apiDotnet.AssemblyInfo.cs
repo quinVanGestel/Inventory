@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("apiDotnet")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8b39ec1b9af68e0ad2c30708dc84602675cdc53d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2c7b4f114dc1c24ba68c561e6fa74c29b6b36dc5")]
 [assembly: System.Reflection.AssemblyProductAttribute("apiDotnet")]
 [assembly: System.Reflection.AssemblyTitleAttribute("apiDotnet")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

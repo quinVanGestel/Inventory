@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Quinv\\Documents\\GitHub\\personal\\Inventory\\apiDotnet\\apiDotnet.csproj": {}
+    "C:\\Users\\Quinv\\Documents\\GitHub\\personal\\Inventory\\apidotnet\\apiDotnet.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Quinv\\Documents\\GitHub\\personal\\Inventory\\apiDotnet\\apiDotnet.csproj": {
+    "C:\\Users\\Quinv\\Documents\\GitHub\\personal\\Inventory\\apidotnet\\apiDotnet.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Quinv\\Documents\\GitHub\\personal\\Inventory\\apiDotnet\\apiDotnet.csproj",
+        "projectUniqueName": "C:\\Users\\Quinv\\Documents\\GitHub\\personal\\Inventory\\apidotnet\\apiDotnet.csproj",
         "projectName": "apiDotnet",
-        "projectPath": "C:\\Users\\Quinv\\Documents\\GitHub\\personal\\Inventory\\apiDotnet\\apiDotnet.csproj",
+        "projectPath": "C:\\Users\\Quinv\\Documents\\GitHub\\personal\\Inventory\\apidotnet\\apiDotnet.csproj",
         "packagesPath": "C:\\Users\\Quinv\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Quinv\\Documents\\GitHub\\personal\\Inventory\\apiDotnet\\obj\\",
+        "outputPath": "C:\\Users\\Quinv\\Documents\\GitHub\\personal\\Inventory\\apidotnet\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -66,6 +66,10 @@
             "Npgsql.EntityFrameworkCore.PostgreSQL": {
               "target": "Package",
               "version": "[11.0.0, )"
+            },
+            "dotnetenv": {
+              "target": "Package",
+              "version": "[3.2.0, )"
             }
           },
           "imports": [

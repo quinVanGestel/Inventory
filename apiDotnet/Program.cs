@@ -1,5 +1,6 @@
 using apiDotnet.Data;
 using Microsoft.EntityFrameworkCore;
+DotNetEnv.Env.Load("../.env");
 
 var builder = WebApplication.CreateBuilder(args);
 

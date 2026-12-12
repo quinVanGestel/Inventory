@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "8nwwbka60jg=",
+  "dgSpecHash": "d8UZs4rbHho=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Quinv\\Documents\\GitHub\\personal\\Inventory\\apiDotnet\\apiDotnet.csproj",
+  "projectFilePath": "C:\\Users\\Quinv\\Documents\\GitHub\\personal\\Inventory\\apidotnet\\apiDotnet.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\Quinv\\.nuget\\packages\\dotnetenv\\3.2.0\\dotnetenv.3.2.0.nupkg.sha512",
     "C:\\Users\\Quinv\\.nuget\\packages\\humanizer.core\\3.0.10\\humanizer.core.3.0.10.nupkg.sha512",
     "C:\\Users\\Quinv\\.nuget\\packages\\microsoft.aspnetcore.openapi\\11.0.0\\microsoft.aspnetcore.openapi.11.0.0.nupkg.sha512",
     "C:\\Users\\Quinv\\.nuget\\packages\\microsoft.build.framework\\18.9.6\\microsoft.build.framework.18.9.6.nupkg.sha512",
@@ -25,6 +26,7 @@
     "C:\\Users\\Quinv\\.nuget\\packages\\mono.texttemplating\\3.0.0\\mono.texttemplating.3.0.0.nupkg.sha512",
     "C:\\Users\\Quinv\\.nuget\\packages\\npgsql\\11.0.0\\npgsql.11.0.0.nupkg.sha512",
     "C:\\Users\\Quinv\\.nuget\\packages\\npgsql.entityframeworkcore.postgresql\\11.0.0\\npgsql.entityframeworkcore.postgresql.11.0.0.nupkg.sha512",
+    "C:\\Users\\Quinv\\.nuget\\packages\\superpower\\3.0.0\\superpower.3.0.0.nupkg.sha512",
     "C:\\Users\\Quinv\\.nuget\\packages\\system.codedom\\6.0.0\\system.codedom.6.0.0.nupkg.sha512",
     "C:\\Users\\Quinv\\.nuget\\packages\\system.composition\\10.0.1\\system.composition.10.0.1.nupkg.sha512",
     "C:\\Users\\Quinv\\.nuget\\packages\\system.composition.attributedmodel\\10.0.1\\system.composition.attributedmodel.10.0.1.nupkg.sha512",
