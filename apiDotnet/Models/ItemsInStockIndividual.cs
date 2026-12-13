@@ -1,6 +1,6 @@
 namespace apiDotnet.Models;
 
-public class ItemInStockIndividual
+public class ItemsInStockIndividual
 {
     public int Id { get; set; }
     public int ItemTypeId { get; set; }

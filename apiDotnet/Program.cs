@@ -5,13 +5,33 @@ DotNetEnv.Env.Load("../.env");
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
+
+
 builder.Services.AddOpenApi();
+
+string? frontendHost = builder.Configuration["FRONTEND_HOST"];
+string? frontendPort = builder.Configuration["FRONTEND_PORT"];
+
+string effectiveFrontendPort =
+    string.IsNullOrWhiteSpace(frontendPort) ? "2012" : frontendPort;
+
+List<string> allowedOrigins =
+[
+    $"http://localhost:{effectiveFrontendPort}"
+];
+
+if (!string.IsNullOrWhiteSpace(frontendHost))
+{
+    allowedOrigins.Add($"http://{frontendHost}:{effectiveFrontendPort}");
+}
+
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(
         builder.Configuration.GetConnectionString("Database")));
 
 WebApplication app = builder.Build();
+app.UseCors("Frontend");
 
 if (app.Environment.IsDevelopment())
 {
@@ -20,21 +40,21 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.MapGet("/", async (AppDbContext db) =>
+app.MapGet("/ItemsInStockIndividual", async (AppDbContext db) =>
     await db.ItemsInStockIndividual
         .AsNoTracking()
         .ToListAsync());
 
-app.MapGet("/{id:int}", async (int id, AppDbContext db) =>
+app.MapGet("/ItemsInStockIndividual/{id:int}", async (int id, AppDbContext db) =>
 {
-    ItemInStockIndividual? item = await db.ItemsInStockIndividual
+    ItemsInStockIndividual? item = await db.ItemsInStockIndividual
         .AsNoTracking()
         .FirstOrDefaultAsync(item => item.Id == id);
 
     return item is null ? Results.NotFound() : Results.Ok(item);
 });
 
-app.MapPost("/", CreateIndividualItem);
+app.MapPost("/ItemsInStockIndividual", CreateIndividualItem);
 
 app.Run();
 
@@ -54,7 +74,7 @@ static async Task<IResult> CreateIndividualItem(
         });
     }
 
-    ItemInStockIndividual item = new()
+    ItemsInStockIndividual item = new()
     {
         ItemTypeId = request.ItemTypeId,
         Name = request.Name.Trim(),
@@ -66,7 +86,7 @@ static async Task<IResult> CreateIndividualItem(
     db.ItemsInStockIndividual.Add(item);
     await db.SaveChangesAsync();
 
-    return Results.Created($"/{item.Id}", item);
+    return Results.Created($"/ItemsInStockIndividual/{item.Id}", item);
 }
 
 public sealed record CreateIndividualItemRequest(

@@ -1,60 +1,83 @@
 //#region Imports
 import { useEffect, useState } from 'react';
-import './App.css'
+import './App.css';
+//#endregion
+
+//#region Types
+type ItemsInStockIndividual = {
+  id: number;
+  itemTypeId: number;
+  name: string;
+  description: string;
+  purchaseDate: string;
+  expirationDate: string;
+};
 //#endregion
 
 //#region Exporter
 export default function App(): React.JSX.Element {
-    
-    let [message, error] = useFetchData();
+  const [items, error] = useFetchItemsInStockIndividual();
 
-    let finalMessage: string;
-    finalMessage = message;
+  return (
+    <main>
+      <p>Frontend version 0.1a</p>
+      <h1>AI: Items in stock</h1>
 
-    if (error) {
-        finalMessage = "Error: " + error;
-    }
-
-    let finalPage: React.JSX.Element = <div>
-        <p>Frontend version 1.0</p>
-        <p>The message I have been told to display today be: </p>
-        <p>{finalMessage}</p>
-    </div>;
-
-    return finalPage;
+      {error ? (
+        <p role="alert">{error}</p>
+      ) : items.length === 0 ? (
+        <p>AI: No items found.</p>
+      ) : (
+        <ul>
+          {items.map((item) => (
+            <li key={item.id}>
+              <h2>AI: {item.name}</h2>
+              <p>AI: {item.description}</p>
+              <p>AI: Item type ID: {item.itemTypeId}</p>
+              <p>AI: Purchase date: {item.purchaseDate}</p>
+              <p>AI: Expiration date: {item.expirationDate}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </main>
+  );
 }
 //#endregion
 
-//#region Page Builders
+//#region Page builders
 
 //#endregion
 
 //#region Data handling
-function useFetchData(): [string, string] {
-    let [message, setMessage] = useState("Can't find the data :(");
-    let [error, setError] = useState("");
+function useFetchItemsInStockIndividual(): [ItemsInStockIndividual[], string] {
+  const [items, setItems] = useState<ItemsInStockIndividual[]>([]);
+  const [error, setError] = useState('');
 
-    useEffect(() => {
-        FetchData()
-            .then(setMessage)
-            .catch((err: unknown) => {
-                setError(err instanceof Error ? err.message : "It no worky but at least useEffect told me that rather than it just defaulting ig");
-            });
-    }, []);
+  useEffect(() => {
+    fetchItemsInStockIndividual()
+      .then(setItems)
+      .catch((err: unknown) => {
+        setError(
+          err instanceof Error
+            ? err.message
+            : 'AI: The request failed for an unknown reason.'
+        );
+      });
+  }, []);
 
-    return [message, error];
+  return [items, error];
 }
 
-async function FetchData(): Promise<string> {
-    let response: Response = await fetch("http://localhost:3000/");
+async function fetchItemsInStockIndividual(): Promise<ItemsInStockIndividual[]> {
+  const response = await fetch(
+    `http://localhost:${import.meta.env.VITE_API_PORT}/ItemsInStockIndividual`
+  );
 
-    if (!response.ok) {
-        throw new Error(`Request failed: ${response.status}`);
-    }
+  if (!response.ok) {
+    throw new Error(`AI: Request failed with status ${response.status}.`);
+  }
 
-    let thingToReturn: string = "If you are seeing this, something has gone wrong.";
-    thingToReturn = (await response.json()) as string;
-
-    return thingToReturn;
+  return (await response.json()) as ItemsInStockIndividual[];
 }
 //#endregion

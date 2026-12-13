@@ -10,7 +10,7 @@ public class AppDbContext : DbContext
     {
     }
 
-    public DbSet<ItemInStockIndividual> ItemsInStockIndividual => Set<ItemInStockIndividual>();
-    public DbSet<ItemInStockConglomerate> ItemsInStockConglomerate => Set<ItemInStockConglomerate>();
+    public DbSet<ItemsInStockIndividual> ItemsInStockIndividual => Set<ItemsInStockIndividual>();
+    public DbSet<ItemsInStockConglomerate> ItemsInStockConglomerate => Set<ItemsInStockConglomerate>();
     public DbSet<KnownProducts> KnownProducts => Set<KnownProducts>();
 }
