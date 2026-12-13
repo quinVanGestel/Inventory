@@ -1,11 +1,9 @@
 using apiDotnet.Data;
+using apiDotnet.Models;
 using Microsoft.EntityFrameworkCore;
-// DotNetEnv.Env.Load("../.env");
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -14,7 +12,6 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 WebApplication app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -22,33 +19,58 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-// var summaries = new[]
-// {
-//     "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-// };
-
-// app.MapGet("/weatherforecast", () =>
-// {
-//     var forecast =  Enumerable.Range(1, 5).Select(index =>
-//         new WeatherForecast
-//         (
-//             DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-//             Random.Shared.Next(-20, 55),
-//             summaries[Random.Shared.Next(summaries.Length)]
-//         ))
-//         .ToArray();
-//     return forecast;
-// })
-// .WithName("GetWeatherForecast");
-
 app.MapGet("/items/individual", async (AppDbContext db) =>
     await db.ItemsInStockIndividual
         .AsNoTracking()
         .ToListAsync());
 
+app.MapGet("/items/individual/{id:int}", async (int id, AppDbContext db) =>
+{
+    ItemInStockIndividual? item = await db.ItemsInStockIndividual
+        .AsNoTracking()
+        .FirstOrDefaultAsync(item => item.Id == id);
+
+    return item is null ? Results.NotFound() : Results.Ok(item);
+});
+
+app.MapPost("/items/individual", CreateIndividualItem);
+
 app.Run();
 
-// record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-// {
-//     public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-// }
+static async Task<IResult> CreateIndividualItem(
+    CreateIndividualItemRequest request,
+    AppDbContext db)
+{
+    if (request.ItemTypeId <= 0 ||
+        string.IsNullOrWhiteSpace(request.Name) ||
+        string.IsNullOrWhiteSpace(request.Description) ||
+        request.PurchaseDate == default ||
+        request.ExpirationDate == default)
+    {
+        return Results.BadRequest(new
+        {
+            error = "AI: Provide a valid ItemTypeId, name, description, purchase date, and expiration date."
+        });
+    }
+
+    ItemInStockIndividual item = new()
+    {
+        ItemTypeId = request.ItemTypeId,
+        Name = request.Name.Trim(),
+        Description = request.Description.Trim(),
+        PurchaseDate = request.PurchaseDate,
+        ExpirationDate = request.ExpirationDate
+    };
+
+    db.ItemsInStockIndividual.Add(item);
+    await db.SaveChangesAsync();
+
+    return Results.Created($"/items/individual/{item.Id}", item);
+}
+
+public sealed record CreateIndividualItemRequest(
+    int ItemTypeId,
+    string Name,
+    string Description,
+    DateOnly PurchaseDate,
+    DateOnly ExpirationDate);
