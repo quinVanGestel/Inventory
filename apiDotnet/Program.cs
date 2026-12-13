@@ -1,6 +1,7 @@
 using apiDotnet.Data;
 using apiDotnet.Models;
 using Microsoft.EntityFrameworkCore;
+DotNetEnv.Env.Load("../.env");
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
@@ -19,12 +20,12 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.MapGet("/items/individual", async (AppDbContext db) =>
+app.MapGet("/", async (AppDbContext db) =>
     await db.ItemsInStockIndividual
         .AsNoTracking()
         .ToListAsync());
 
-app.MapGet("/items/individual/{id:int}", async (int id, AppDbContext db) =>
+app.MapGet("/{id:int}", async (int id, AppDbContext db) =>
 {
     ItemInStockIndividual? item = await db.ItemsInStockIndividual
         .AsNoTracking()
@@ -33,7 +34,7 @@ app.MapGet("/items/individual/{id:int}", async (int id, AppDbContext db) =>
     return item is null ? Results.NotFound() : Results.Ok(item);
 });
 
-app.MapPost("/items/individual", CreateIndividualItem);
+app.MapPost("/", CreateIndividualItem);
 
 app.Run();
 
@@ -65,7 +66,7 @@ static async Task<IResult> CreateIndividualItem(
     db.ItemsInStockIndividual.Add(item);
     await db.SaveChangesAsync();
 
-    return Results.Created($"/items/individual/{item.Id}", item);
+    return Results.Created($"/{item.Id}", item);
 }
 
 public sealed record CreateIndividualItemRequest(
