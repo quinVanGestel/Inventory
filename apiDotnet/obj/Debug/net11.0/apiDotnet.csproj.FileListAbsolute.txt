@@ -135,3 +135,5 @@ C:\Users\Quinv\Documents\GitHub\personal\Inventory\apidotnet\obj\Debug\net11.0\r
 C:\Users\Quinv\Documents\GitHub\personal\Inventory\apidotnet\obj\Debug\net11.0\apiDotnet.pdb
 C:\Users\Quinv\Documents\GitHub\personal\Inventory\apiDotnet\obj\Debug\net11.0\apiDotnet.genruntimeconfig.cache
 C:\Users\Quinv\Documents\GitHub\personal\Inventory\apiDotnet\obj\Debug\net11.0\ref\apiDotnet.dll
+C:\Users\Quinv\Documents\GitHub\personal\Inventory\apidotnet\bin\Debug\net11.0\DotNetEnv.dll
+C:\Users\Quinv\Documents\GitHub\personal\Inventory\apidotnet\bin\Debug\net11.0\Superpower.dll

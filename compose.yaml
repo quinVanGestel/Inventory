@@ -18,17 +18,17 @@ services:
     volumes:
       - data:/var/lib/postgresql/data
 
-  api:
-    build:
-      context: apiTS/
-      dockerfile: Dockerfile
-    ports:
-      - "${API_PORT}:3000"
-    depends_on:
-      database:
-        condition: service_healthy
-    env_file:
-      - .env
+  # api:
+  #   build:
+  #     context: apiTS/
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - "${API_PORT}:3000"
+  #   depends_on:
+  #     database:
+  #       condition: service_healthy
+  #   env_file:
+  #     - .env
 
   frontend:
     image: nginx:alpine
